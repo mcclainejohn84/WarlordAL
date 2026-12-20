@@ -140,6 +140,9 @@
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-xs);
   transition: box-shadow var(--transition-base), border-color var(--transition-base);
+  // Para que los botones del pie se reorganicen segun el ancho de la propia tarjeta (no
+  // el de la ventana): ver @container al final de .list-card-actions.
+  container-type: inline-size;
 }
 
 .list-card::after {
@@ -156,8 +159,19 @@
   border-color: var(--color-bronze);
 }
 
-.list-card-game {
+.list-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.35rem;
+}
+
+.list-card-game {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -238,90 +252,108 @@
 }
 
 .list-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
   margin-top: auto;
   padding-top: 0.7rem;
   border-top: 1px solid var(--color-border-soft);
 }
 
+// Fecha de ultima edicion: arriba a la derecha, frente al nombre del juego, como la fecha
+// de un documento. Asi el pie queda entero para los botones.
 .list-card-updated {
-  font-size: 0.75rem;
+  flex-shrink: 0;
+  font-size: 0.7rem;
   font-style: italic;
+  font-variant-numeric: tabular-nums;
   color: var(--color-muted-light);
   white-space: nowrap;
 }
 
+// Accion principal (Cargar / Editar) rellena y estirada; Duplicar y Eliminar como acciones
+// secundarias a su derecha. Si la tarjeta es muy estrecha (o el texto mas largo en otro
+// idioma) los botones bajan de linea en vez de salirse del marco.
 .list-card-actions {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.my-lists-load-btn,
+.my-lists-duplicate-btn,
+.my-lists-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.my-lists-load-btn:active,
+.my-lists-duplicate-btn:active:not(:disabled),
+.my-lists-delete-btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .my-lists-load-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.7rem;
+  flex: 1 1 auto;
   border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-accent);
-  font-weight: 600;
-  font-size: 0.75rem;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background var(--transition-fast);
+  background: var(--color-accent);
+  color: var(--color-surface-card);
 }
 
 .my-lists-load-btn:hover {
-  background: var(--color-accent-tint);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
 .my-lists-duplicate-btn {
-  padding: 0.3rem 0.7rem;
   border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-accent);
-  font-weight: 600;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background var(--transition-fast);
 }
 
 .my-lists-duplicate-btn:hover:not(:disabled) {
   background: var(--color-accent-tint);
 }
 
-.my-lists-duplicate-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .my-lists-delete-btn {
-  padding: 0.3rem 0.7rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-muted);
-  font-weight: 600;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.my-lists-delete-btn:hover {
+.my-lists-delete-btn:hover:not(:disabled) {
   border-color: var(--color-danger);
   color: var(--color-danger);
 }
 
+.my-lists-duplicate-btn:disabled,
 .my-lists-delete-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+// Tarjeta estrecha (minimo de la rejilla, movil): no caben los tres en una fila. En vez de
+// dejar que "Eliminar" baje suelto, Cargar ocupa la fila entera y Duplicar/Eliminar se
+// reparten la de abajo a partes iguales.
+@container (max-width: 290px) {
+  .my-lists-load-btn {
+    flex-basis: 100%;
+  }
+
+  .my-lists-duplicate-btn,
+  .my-lists-delete-btn {
+    flex: 1 1 0;
+  }
 }
 
 // Modal de confirmacion de borrado (mismo patron que el modal de guardar/exportar).

@@ -47,7 +47,18 @@
         <div class="my-lists-grid">
           @for (item of filteredLists(); track item.id) {
             <article class="list-card">
-              <span class="list-card-game">{{ item.gameName || item.gameCode }}</span>
+              <div class="list-card-top">
+                <span class="list-card-game">{{ item.gameName || item.gameCode }}</span>
+                @if (item.updatedAt) {
+                  <time
+                    class="list-card-updated"
+                    [attr.datetime]="item.updatedAt.toISOString()"
+                    [title]="('myLists.updated' | transloco) + ': ' + (item.updatedAt | date: 'dd/MM/yyyy HH:mm')"
+                  >
+                    {{ item.updatedAt | date: 'dd/MM/yy · HH:mm' }}
+                  </time>
+                }
+              </div>
 
               <h2 class="list-card-name">{{ item.name }}</h2>
 
@@ -74,7 +85,6 @@
               </div>
 
               <div class="list-card-footer">
-                <span class="list-card-updated">{{ item.updatedAt ? (item.updatedAt | date: 'short') : '–' }}</span>
                 <div class="list-card-actions">
                   <a class="my-lists-load-btn" [routerLink]="routeFor(item)" [queryParams]="{ listId: item.id }">
                     {{ 'myLists.loadEdit' | transloco }}

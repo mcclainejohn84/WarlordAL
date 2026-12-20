@@ -4,6 +4,12 @@ Registro de versiones de ListGenerator. La versión se muestra en el header de l
 
 Convención: empezamos en **0.1**; el decimal sube de 1 en 1 con cada tanda de cambios (0.1 → 0.2 → 0.3 … → 0.10 → 0.11 …), sin saltar nunca a 1.0 hasta que se decida explícitamente.
 
+## 0.65 — 2026-12-20
+
+- Mis Listas: reorganizadas las tarjetas para que los botones no se salgan del marco. La fecha de última edición pasa arriba a la derecha (frente al nombre del juego, formato corto `dd/MM/yy · HH:mm`, con la fecha completa al pasar el ratón) y el pie queda solo para los botones.
+- "Cargar / Editar" es ahora la acción principal (rellena y más ancha); "Duplicar" y "Eliminar" quedan como secundarias.
+- En tarjetas estrechas (mínimo de la rejilla, móvil) "Cargar / Editar" ocupa una fila entera y "Duplicar"/"Eliminar" se reparten la de abajo a partes iguales (container query sobre la propia tarjeta).
+
 ## 0.64 — 2026-12-20
 
 - Mis Listas: nuevo botón "Duplicar" en cada lista guardada. Crea al momento una copia completa (battalias, comandantes y unidades) llamada "Nombre (copia)" —o "(copia 2)", "(copia 3)"... si ya existe— que aparece la primera de la rejilla y se puede cargar y editar por separado.
