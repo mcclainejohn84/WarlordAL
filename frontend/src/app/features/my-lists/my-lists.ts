@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth.service';
 import { SavedListSummary } from '../../core/saved-list.model';
 import { SavedListsService } from '../../core/saved-lists.service';
@@ -20,10 +20,12 @@ import { SavedListsService } from '../../core/saved-lists.service';
 export class MyLists {
   authService = inject(AuthService);
   private savedListsService = inject(SavedListsService);
+  private transloco = inject(TranslocoService);
 
   lists = signal<SavedListSummary[] | null>(null);
   loadError = signal('');
   deletingId = signal<string | null>(null);
+  duplicatingId = signal<string | null>(null);
   private lastLoadedUid: string | null = null;
 
   // --- Buscador (solo se muestra si hay listas suficientes para que merezca la pena). ---
@@ -94,6 +96,37 @@ export class MyLists {
 
   isOverLimit(list: SavedListSummary): boolean {
     return list.totalPoints > list.pointsLimit;
+  }
+
+  /**
+   * Duplica la lista al momento con el nombre "Nombre (copia)" (o "(copia 2)", "(copia 3)"...
+   * si ya existe), y la coloca la primera de la rejilla. Despues se puede cargar y
+   * renombrar como cualquier otra.
+   */
+  async duplicate(list: SavedListSummary): Promise<void> {
+    if (this.duplicatingId()) return;
+    this.duplicatingId.set(list.id);
+    this.loadError.set('');
+    try {
+      const copy = await this.savedListsService.duplicateList(list.id, this.copyName(list.name));
+      this.lists.update((current) => [copy, ...(current ?? [])]);
+    } catch (err) {
+      console.error('Error duplicando la lista:', err);
+      this.loadError.set('myLists.duplicateError');
+    } finally {
+      this.duplicatingId.set(null);
+    }
+  }
+
+  private copyName(name: string): string {
+    const suffix = this.transloco.translate('myLists.copySuffix');
+    // Si se duplica una copia, se parte del nombre base para no acabar en "(copia) (copia)".
+    const escaped = suffix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const base = name.replace(new RegExp(`\\s*\\(${escaped}(\\s+\\d+)?\\)$`), '');
+    const taken = new Set((this.lists() ?? []).map((l) => l.name));
+    let candidate = `${base} (${suffix})`;
+    for (let n = 2; taken.has(candidate); n++) candidate = `${base} (${suffix} ${n})`;
+    return candidate;
   }
 
   requestDelete(list: SavedListSummary): void {

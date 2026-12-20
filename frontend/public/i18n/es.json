@@ -208,7 +208,11 @@
     "deleting": "Eliminando...",
     "loadError": "No se han podido cargar tus listas. Inténtalo de nuevo.",
     "deleteError": "No se ha podido eliminar la lista. Inténtalo de nuevo.",
-    "confirmDelete": "¿Seguro que quieres eliminar la lista \"{{name}}\"? Esta acción no se puede deshacer."
+    "confirmDelete": "¿Seguro que quieres eliminar la lista \"{{name}}\"? Esta acción no se puede deshacer.",
+    "duplicate": "Duplicar",
+    "duplicating": "Duplicando...",
+    "copySuffix": "copia",
+    "duplicateError": "No se ha podido duplicar la lista. Inténtalo de nuevo."
   },
   "language": {
     "es": "Español",

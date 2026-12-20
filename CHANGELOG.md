@@ -4,6 +4,10 @@ Registro de versiones de ListGenerator. La versión se muestra en el header de l
 
 Convención: empezamos en **0.1**; el decimal sube de 1 en 1 con cada tanda de cambios (0.1 → 0.2 → 0.3 … → 0.10 → 0.11 …), sin saltar nunca a 1.0 hasta que se decida explícitamente.
 
+## 0.64 — 2026-12-20
+
+- Mis Listas: nuevo botón "Duplicar" en cada lista guardada. Crea al momento una copia completa (battalias, comandantes y unidades) llamada "Nombre (copia)" —o "(copia 2)", "(copia 3)"... si ya existe— que aparece la primera de la rejilla y se puede cargar y editar por separado.
+
 ## 0.63 — 2026-10-16
 
 - Nuevo `start.sh` en la raíz: instala dependencias si faltan, regenera el catálogo (`build:static`) y arranca el frontend (`./start.sh`; `./start.sh --data-only` solo regenera los datos).

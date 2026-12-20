@@ -57,6 +57,33 @@ export class SavedListsService {
     await updateDoc(ref, { ...input, updatedAt: serverTimestamp() });
   }
 
+  /**
+   * Crea una copia completa de una lista guardada (mismas battalias, comandantes y
+   * unidades) con otro nombre. Devuelve la fila resumida de la copia para poder añadirla
+   * a "Mis Listas" sin recargar todo.
+   */
+  async duplicateList(id: string, newName: string): Promise<SavedListSummary> {
+    const original = await this.getList(id);
+    if (!original) throw new Error('La lista que se quiere duplicar ya no existe.');
+    const { id: _id, updatedAt: _updatedAt, ...rest } = original;
+    const input: SavedListInput = { ...rest, name: newName };
+    const newId = await this.saveList(input);
+    return {
+      id: newId,
+      name: newName,
+      gameCode: original.gameCode,
+      gameName: original.gameName,
+      conflictCode: original.conflictCode,
+      conflictName: original.conflictName,
+      factionCode: original.factionCode,
+      factionName: original.factionName,
+      rulesetName: original.rulesetName,
+      pointsLimit: original.pointsLimit,
+      totalPoints: original.totalPoints,
+      updatedAt: new Date(),
+    };
+  }
+
   async deleteList(id: string): Promise<void> {
     this.requireUid();
     const ref = doc(this.authService.firestore, COLLECTION, id);

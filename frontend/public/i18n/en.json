@@ -208,7 +208,11 @@
     "deleting": "Deleting...",
     "loadError": "Couldn't load your lists. Please try again.",
     "deleteError": "Couldn't delete the list. Please try again.",
-    "confirmDelete": "Are you sure you want to delete the list \"{{name}}\"? This cannot be undone."
+    "confirmDelete": "Are you sure you want to delete the list \"{{name}}\"? This cannot be undone.",
+    "duplicate": "Duplicate",
+    "duplicating": "Duplicating...",
+    "copySuffix": "copy",
+    "duplicateError": "Couldn't duplicate the list. Please try again."
   },
   "language": {
     "es": "Español",

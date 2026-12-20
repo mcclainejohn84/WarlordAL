@@ -81,6 +81,14 @@
                   </a>
                   <button
                     type="button"
+                    class="my-lists-duplicate-btn"
+                    [disabled]="duplicatingId() !== null"
+                    (click)="duplicate(item)"
+                  >
+                    {{ duplicatingId() === item.id ? ('myLists.duplicating' | transloco) : ('myLists.duplicate' | transloco) }}
+                  </button>
+                  <button
+                    type="button"
                     class="my-lists-delete-btn"
                     [disabled]="deletingId() === item.id"
                     (click)="requestDelete(item)"
